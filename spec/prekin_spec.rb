@@ -76,17 +76,33 @@ RSpec.describe Prekin do
     end
 
     describe '#previous' do
-      xit '2023/09/05 における previous は 2023/08/25 であること（日時指定なし）' do
-        # TODO: travel_to や Timecop が必要
+      it '2023/09/05 における previous は 2023/08/25 であること（日時指定なし）' do
+        allow(Date).to receive(:today).and_return(Date.new(2023, 9, 5))
         previous_day = Prekin.previous
 
         expect(previous_day).to eq '2023-08-25'
       end
 
-      xit '2023/09/05 における previous は 2023/08/25 であること（日時指定あり）' do
+      it '2023/09/05 における previous は 2023/08/25 であること（日時指定あり）' do
         previous_day = Prekin.previous('2023-09-05')
 
         expect(previous_day).to eq '2023-08-25'
+      end
+
+      it '最終金曜日当日はその日を返すこと' do
+        expect(Prekin.previous('2023-09-29')).to eq '2023-09-29'
+      end
+
+      it '最終金曜日の翌日は今月の最終金曜日を返すこと' do
+        expect(Prekin.previous('2023-09-30')).to eq '2023-09-29'
+      end
+
+      it '年をまたいで前年12月の最終金曜日を返せること' do
+        expect(Prekin.previous('2024-01-01')).to eq '2023-12-29'
+      end
+
+      it 'うるう年の2月末が金曜日ならその日を返すこと' do
+        expect(Prekin.previous('2008-03-01')).to eq '2008-02-29'
       end
     end
   end

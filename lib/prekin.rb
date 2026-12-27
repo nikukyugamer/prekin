@@ -81,5 +81,19 @@ module Prekin
 
       dates.last.to_s
     end
+
+    def previous(year_month_str = nil)
+      date = year_month_str.nil? ? Date.today : Date.parse(year_month_str)
+      friday = last_friday(date)
+      friday = last_friday(date.prev_month) if friday > date
+      friday.to_s
+    end
+
+    private
+
+    def last_friday(date)
+      month_end = Date.new(date.year, date.month, -1)
+      month_end - ((month_end.wday - 5) % 7)
+    end
   end
 end

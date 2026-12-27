@@ -68,6 +68,15 @@ $ gem install prekin
 - `Prekin.next('2023-12-29') #=> "2023-12-29"`
 - `Prekin.next('2023-12-30') #=> "2024-01-26"`
 
+#### 2-6. Previous Prekin
+
+Returns the most recent Premium Friday on or before the given date.
+Omit the argument to use today's date.
+
+- `Prekin.previous('2023-12-29') #=> "2023-12-29"`
+- `Prekin.previous('2023-12-30') #=> "2023-12-29"`
+- `Prekin.previous('2024-01-01') #=> "2023-12-29"`
+
 ## Note
 
 - This gem overwrites `Time`, `Date`, `DateTime` and `String` class.
